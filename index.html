@@ -101,11 +101,6 @@
       font-size: clamp(30px, 4.6vw, 56px); letter-spacing: -.035em; line-height: 1.08;
       opacity: calc(1 - var(--p, 1) * 1.6); transform: translateY(calc(var(--p, 1) * -40px)); }
 
-    /* Zahlen */
-    .numbers { padding: 140px 0 60px; }
-    .numbers .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
-    .num b { display: block; font-size: clamp(56px, 8vw, 96px); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-    .num span { display: block; margin-top: 12px; color: var(--soft); font-size: 16px; }
 
     /* Satz, der beim Scrollen Wort für Wort aufleuchtet */
     .statement { padding: 120px 0; }
@@ -217,7 +212,6 @@
     @media (max-width: 900px) {
       nav ul { display: none; }
       nav .pillbtn { margin-left: auto; }
-      .numbers .row { grid-template-columns: repeat(2, 1fr); row-gap: 50px; }
       .bento { grid-template-columns: 1fr; }
       .bento .tile { grid-column: auto; }
       .t-pitch .pitch { max-width: 260px; width: 100%; margin-left: auto; margin-right: auto; }
@@ -297,14 +291,6 @@
     </div>
   </div>
 
-  <div class="numbers">
-    <div class="wrap row">
-      <div class="num reveal"><b class="grad">10</b><span>Formationen durchgerechnet</span></div>
-      <div class="num reveal" style="--d:100"><b class="grad">5</b><span>Risiko-Stufen</span></div>
-      <div class="num reveal" style="--d:200"><b class="grad">2</b><span>Modi: Arena &amp; klassisch</span></div>
-      <div class="num reveal" style="--d:300"><b class="grad-warm">0 €</b><span>kostenlos, ohne Werbung</span></div>
-    </div>
-  </div>
 
   <div class="statement">
     <div class="wrap">
