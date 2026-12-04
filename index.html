@@ -31,6 +31,10 @@
     .skip { position: absolute; left: -999px; top: 8px; background: var(--green); color: var(--green-ink); padding: 8px 14px; border-radius: 8px; z-index: 10; }
     .skip:focus { left: 8px; }
     :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: rgba(32, 213, 135, .32); color: var(--text); }
+    html { caret-color: var(--green); scrollbar-color: #3a3c43 var(--bg); color-scheme: dark; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
 
     /* Kopfzeile */
     nav { position: sticky; top: 0; z-index: 5; background: rgba(19, 20, 23, .82); backdrop-filter: blur(12px);
@@ -38,14 +42,14 @@
     nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 18px; }
     .redcard { width: 18px; height: 25px; border-radius: 4px; background: var(--orange); transform: rotate(-10deg);
-      box-shadow: 0 3px 12px rgba(255, 70, 0, .45); flex: none; }
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .45); flex: none; }
     nav ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; }
     nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
     nav ul a:hover { color: var(--text); }
     .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 99px; border: 0;
       background: var(--green); color: var(--green-ink); font: 600 15px/1 "Poppins", sans-serif; text-decoration: none;
       transition: transform .15s, box-shadow .15s; }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(32, 213, 135, .35); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
     .btn.small { padding: 9px 16px; font-size: 14px; }
     .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn.ghost:hover { border-color: var(--green); box-shadow: none; }
@@ -75,13 +79,12 @@
     .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border);
       border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 72px 0 0; }
     .fact { background: var(--bg); padding: 22px 20px; text-align: center; }
-    .fact b { display: block; font-size: 28px; line-height: 1.2; }
+    .fact b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
     .fact span { color: var(--muted); font-size: 13px; }
 
     /* Abschnitte */
     section { padding: 88px 0 0; scroll-margin-top: 64px; }
-    .eyebrow { color: var(--green); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.01em; margin: 8px 0 0; max-width: 640px; }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.01em; margin: 0; max-width: 640px; }
     .intro { color: var(--muted); max-width: 620px; margin: 14px 0 0; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 40px; }
@@ -103,7 +106,10 @@
 
     /* Download */
     .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-    .dl { display: flex; flex-direction: column; gap: 4px; padding: 26px 24px; border-radius: var(--radius); background: var(--surface);
+    .feature { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; }
+    .feature .icon { margin: 0; }
+    .feature p { grid-column: 1 / -1; margin-top: 10px; }
+    .dl { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 26px 24px; border-radius: var(--radius); background: var(--surface);
       border: 1px solid var(--border); text-decoration: none; transition: border-color .2s, transform .2s; }
     .dl:hover { border-color: var(--green); transform: translateY(-2px); }
     .dl.recommended { border-color: rgba(32, 213, 135, .6); box-shadow: 0 0 0 1px rgba(32, 213, 135, .25) inset; }
@@ -111,7 +117,7 @@
     .dl strong { font-size: 18px; }
     .dl span { color: var(--muted); font-size: 14px; }
     .dl .go { margin-top: 16px; color: var(--green); font-weight: 600; font-size: 15px; }
-    .dl .tag { display: none; align-self: flex-start; margin-bottom: 6px; padding: 2px 10px; border-radius: 99px; font-size: 11px;
+    .dl .tag { display: none; position: absolute; top: 22px; right: 20px; padding: 2px 10px; border-radius: 99px; font-size: 11px;
       font-weight: 600; background: var(--green); color: var(--green-ink); }
     .dl.recommended .tag { display: inline-block; }
     .hint { color: var(--muted); font-size: 14px; margin-top: 16px; }
@@ -149,9 +155,15 @@
       nav ul { display: none; }
       nav .btn { margin-left: auto; }
       .facts { grid-template-columns: repeat(2, 1fr); }
-      .steps, .downloads, .install, .trust { grid-template-columns: 1fr; }
+      .trust { grid-template-columns: 1fr; }
       .hero { padding-top: 56px; }
       section { padding-top: 64px; }
+    }
+    @media (max-width: 700px) {
+      .steps, .downloads, .install { grid-template-columns: 1fr; }
+      .feature { padding: 20px; }
+      .grid { gap: 12px; margin-top: 28px; }
+      .step { padding: 22px 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -208,7 +220,6 @@
 
   <section id="funktionen">
     <div class="wrap">
-      <div class="eyebrow">Funktionen</div>
       <h2>Alles, was du vor dem Aufstellungsschluss brauchst.</h2>
       <p class="intro">Statt Bauchgefühl rechnet die App mit Startelf-Chancen, Wettquoten, Form und der Spielhistorie
         aller Spieler.</p>
@@ -249,7 +260,6 @@
 
   <section id="so-gehts">
     <div class="wrap">
-      <div class="eyebrow">So geht's</div>
       <h2>In drei Schritten zur Aufstellung.</h2>
       <div class="steps">
         <div class="step"><h3>Herunterladen</h3><p>App für Windows oder Mac laden und entpacken – keine Installation von Java nötig.</p></div>
@@ -261,7 +271,6 @@
 
   <section id="download">
     <div class="wrap">
-      <div class="eyebrow">Download</div>
       <h2>Lade die passende Version.</h2>
       <div class="downloads">
         <a class="dl" data-os="windows" href="https://github.com/Jahhhhhn/marioredcard/releases/latest/download/MarioRedCard-Windows.zip">
@@ -308,7 +317,6 @@
 
   <section id="sicherheit">
     <div class="wrap">
-      <div class="eyebrow">Sicherheit &amp; Datenschutz</div>
       <h2>Deine Daten bleiben bei dir.</h2>
       <div class="trust">
         <ul class="checks">
@@ -359,7 +367,10 @@
   // Passenden Download hervorheben (beim Mac lässt sich der Chip im Browser nicht sicher erkennen)
   const ua = navigator.userAgent;
   const os = /Windows/.test(ua) ? "windows" : /Macintosh|Mac OS X/.test(ua) ? "mac" : null;
-  if (os === "windows") {
+  if (/Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+    document.getElementById("primary-label").textContent = "Downloads für Windows und Mac";
+    document.querySelector(".cta-note").textContent = "Die App läuft auf Windows und Mac – lade sie am Computer herunter.";
+  } else if (os === "windows") {
     const card = document.querySelector('[data-os="windows"]');
     card.classList.add("recommended");
     const primary = document.getElementById("primary-dl");
