@@ -123,11 +123,12 @@
       display: flex; flex-direction: column; }
     .tile h3 { font-size: 28px; line-height: 1.12; letter-spacing: -.03em; }
     .tile p { color: var(--soft); margin-top: 12px; max-width: 440px; }
-    .tile .label { font-size: 15px; font-weight: 600; color: var(--soft); margin-bottom: 10px; }
     .t-ai { grid-column: span 4; min-height: 420px; background: radial-gradient(120% 90% at 100% 100%, #0c3b29 0%, var(--tile) 60%); }
     .t-ai .big { margin-top: auto; padding-top: 28px; font-size: clamp(64px, 10vw, 132px); line-height: .9; letter-spacing: -.05em; font-weight: 700; }
     .t-ai .big small { font-size: .32em; letter-spacing: -.02em; color: var(--soft); -webkit-text-fill-color: var(--soft); margin-left: 8px; }
+    .t-ai .bigcap { margin-top: 10px; font-size: 14px; color: var(--muted); }
     .t-pitch { grid-column: span 2; background: linear-gradient(180deg, #0f2a1e, #0b1a13); }
+    .t-pitch p { margin-bottom: 26px; }
     .pitch { margin-top: auto; position: relative; aspect-ratio: 4 / 5; border: 1.5px solid rgba(255, 255, 255, .18); border-radius: 10px; }
     .pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid rgba(255, 255, 255, .18); }
     .pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%);
@@ -210,6 +211,8 @@
     .js .reveal { opacity: 0; transform: translateY(46px); transition: opacity 1s var(--ease), transform 1.1s var(--ease);
       transition-delay: calc(var(--d, 0) * 1ms); }
     .js .reveal.in { opacity: 1; transform: none; }
+    .js .section-head.reveal { transform: scale(.96); filter: blur(14px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease); }
+    .js .section-head.reveal.in { transform: none; filter: none; }
 
     @media (max-width: 900px) {
       nav ul { display: none; }
@@ -229,12 +232,14 @@
       section { padding: 80px 0; }
       .statement { padding: 70px 0; }
       .privacy .points { grid-template-columns: 1fr; }
-      .stage { height: 120vh; }
-      .stage-title { top: 14vh; }
+      .stage { height: auto; }
+      .stage .pin { position: static; height: auto; padding: 30px 0 70px; overflow: visible; }
+      .stage-title { position: static; margin-bottom: 32px; opacity: 1; transform: none; }
+      .stage-caption { position: static; margin-top: 18px; opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .reveal { opacity: 1; transform: none; }
+      .js .reveal, .js .section-head.reveal { opacity: 1; transform: none; filter: none; }
       .statement .w { opacity: 1; }
       .stage { height: auto; }
       .stage .pin { position: static; height: auto; padding: 40px 0 80px; }
@@ -256,7 +261,7 @@
       <li><a href="#so-gehts">So geht's</a></li>
       <li><a href="#sicherheit">Datenschutz</a></li>
     </ul>
-    <a class="pillbtn small" href="#download">Laden</a>
+    <a class="pillbtn small" href="#download">Download</a>
   </div>
 </nav>
 
@@ -315,15 +320,14 @@
       </div>
       <div class="bento">
         <article class="tile t-ai reveal">
-          <p class="label">KI-Punkteprognose</p>
-          <h3>Ein eigenes Modell kennt jeden Spieler.</h3>
-          <p>Es schätzt Startelf-Chance und Punkte – inklusive schlechtem und gutem Tag.</p>
+          <h3>KI-Punkteprognose.</h3>
+          <p>Ein eigenes Modell kennt jeden Spieler: Es schätzt Startelf-Chance und Punkte – inklusive schlechtem und gutem Tag.</p>
           <div class="big grad" aria-hidden="true">~1742<small>Pkt.</small></div>
+          <p class="bigcap">erwartet für die Demo-Elf oben</p>
         </article>
         <article class="tile t-pitch reveal" style="--d:120">
-          <p class="label">Beste Startelf</p>
-          <h3>Exakt optimiert.</h3>
-          <p>Mit Budget, Vereinslimit und deinen festen Spielern.</p>
+          <h3>Beste Startelf.</h3>
+          <p>Exakt optimiert – mit Budget, Vereinslimit und deinen festen Spielern.</p>
           <div class="pitch" aria-hidden="true">
             <b style="left:50%;top:92%;--i:0"></b>
             <b style="left:22%;top:72%;--i:1"></b><b style="left:50%;top:74%;--i:2"></b><b style="left:78%;top:72%;--i:3"></b>
@@ -332,31 +336,27 @@
           </div>
         </article>
         <article class="tile t-risk reveal">
-          <p class="label">Fünf Risiko-Stufen</p>
-          <h3>Sicher. Oder mutig.<br>Du entscheidest.</h3>
-          <p>Von konstanten Spielern bis zum höchsten Potenzial nach oben.</p>
+          <h3>Fünf Risiko-Stufen.</h3>
+          <p>Sicher oder mutig: von konstanten Spielern bis zum höchsten Potenzial nach oben. Du entscheidest.</p>
           <div class="levels" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span></div>
           <div class="levels-legend" aria-hidden="true"><span>Sicher</span><span>Ausgewogen</span><span>Riskant</span></div>
         </article>
         <article class="tile t-arena reveal" style="--d:120">
-          <p class="label">Arena</p>
-          <h3>Berechnen. Aufstellen.<br>Fertig.</h3>
-          <p>Elf aus allen Spielern zu Arena-Preisen – mit einem Klick in Kickbase übernommen.</p>
+          <h3>Arena: direkt aufstellen.</h3>
+          <p>Elf aus allen Spielern zu Arena-Preisen berechnen – und mit einem Klick in Kickbase übernehmen.</p>
           <div class="big grad-warm" aria-hidden="true">1 Klick</div>
         </article>
         <article class="tile t-transfer reveal">
-          <p class="label">Transferplan &amp; Tipps</p>
-          <h3>Wen verkaufen,<br>wen holen?</h3>
-          <p>Verkaufsplan, wenn du vor dem Spieltag im Minus bist, und kurzfristige Transfertipps.</p>
+          <h3>Transferplan &amp; Tipps.</h3>
+          <p>Wen verkaufen, wen holen? Verkaufsplan, wenn du vor dem Spieltag im Minus bist, und kurzfristige Transfertipps.</p>
           <div class="swap" aria-hidden="true">
             <div><span>Raus</span><span class="out">− 4,2 Mio €</span></div>
             <div><span>Rein</span><span class="in">+ 38 Pkt. erwartet</span></div>
           </div>
         </article>
         <article class="tile t-market reveal" style="--d:120">
-          <p class="label">Marktwert-Prognose</p>
-          <h3>Wann sich ein<br>Verkauf lohnt.</h3>
-          <p>Schätzt, wie sich Marktwerte in den nächsten Tagen entwickeln.</p>
+          <h3>Marktwert-Prognose.</h3>
+          <p>Schätzt, wie sich Marktwerte in den nächsten Tagen entwickeln – und wann sich ein Verkauf lohnt.</p>
           <svg class="chart" viewBox="0 0 400 110" aria-hidden="true">
             <defs><linearGradient id="mv" x1="0" x2="1"><stop offset="0" stop-color="#20d587"/><stop offset=".6" stop-color="#5b9dff"/><stop offset="1" stop-color="#a17cff"/></linearGradient></defs>
             <path d="M4 92 C40 88 60 70 92 74 S150 52 180 58 S240 30 270 38 S330 14 396 10"/>
@@ -507,7 +507,7 @@
     root.style.setProperty("--hero-fade", clamp(1 - y / (vh * .7)).toFixed(3));
     const s = stage.getBoundingClientRect();
     // kippt beim Hereinkommen, wird flach, während die Bühne festhängt
-    stage.style.setProperty("--p", clamp((vh * .7 - s.top) / (vh * .7 + (s.height - vh) * .7)).toFixed(3));
+    stage.style.setProperty("--p", clamp((vh * .7 - s.top) / Math.max(vh * .6, vh * .7 + (s.height - vh) * .7)).toFixed(3));
     const f = fin.getBoundingClientRect();
     fin.style.setProperty("--p", clamp((vh - f.top) / vh).toFixed(3));
     const r = st.getBoundingClientRect();
