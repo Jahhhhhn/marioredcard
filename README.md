@@ -50,6 +50,10 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 
 Die App aktualisiert sich beim Start selbst. Hier steht, was mit welcher Version dazukam – die neueste oben.
 
+### 1.0.13 – 04.12.2026
+- **Umbenennung abgeschlossen:** Auch intern heißt alles Trappatoni. Deine Daten ziehen beim ersten Start
+  automatisch in den neuen Ordner um – Einstellungen und Anmeldung bleiben erhalten.
+
 ### 1.0.12 – 04.12.2026
 - **Neuer Name:** Die App heißt jetzt Trappatoni. Wer eine ältere Version hat, lädt sich die neue Zip einmal hier
   herunter – danach kommen Updates wieder automatisch. Deine Einstellungen und Anmeldung bleiben erhalten.

@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "version": "1.0.12",
-  "mainClass": "de.marioredcard.Launcher",
+  "version": "1.0.13",
+  "mainClass": "de.trappatoni.Launcher",
   "jvmArgs": ["-Xmx3g", "-Dfile.encoding=UTF-8"],
   "platforms": {
     "windows": [
-      {"name": "Trappatoni.jar", "sha256": "88ff6c424235626f581cf3bad86f6a694b22cfc6524000abb2e5d67b915aa2bb", "size": 1082209},
+      {"name": "Trappatoni.jar", "sha256": "daca56e4a726defd258f72d3e612851ee629dca326f58e55728c38d3a22aa8fa", "size": 1080192},
       {"name": "atlantafx-base-2.0.1.jar", "sha256": "8e292909c6bd6be368690995e94114b7580f31d9554ccd672b805d5c02125422", "size": 710348},
       {"name": "jackson-annotations-2.18.12.jar", "sha256": "143b94dd8caa3d5eb4417672f7d00472cec33626cbcb0fd35f0616de0dbccabf", "size": 78414},
       {"name": "jackson-core-2.18.12.jar", "sha256": "367afb4be3efa8a1636200b5faefb67d7d0a1b730f64ec55a971229cb673bc23", "size": 588750},
@@ -18,7 +18,7 @@
       {"name": "javafx-graphics-21.0.13-win.jar", "sha256": "42d59a74a1d0fcfae03ecd440db185e76f08b7a65dfc870a0a7eb5bad6d8f2d7", "size": 5911208}
     ],
     "mac-aarch64": [
-      {"name": "Trappatoni.jar", "sha256": "88ff6c424235626f581cf3bad86f6a694b22cfc6524000abb2e5d67b915aa2bb", "size": 1082209},
+      {"name": "Trappatoni.jar", "sha256": "daca56e4a726defd258f72d3e612851ee629dca326f58e55728c38d3a22aa8fa", "size": 1080192},
       {"name": "atlantafx-base-2.0.1.jar", "sha256": "8e292909c6bd6be368690995e94114b7580f31d9554ccd672b805d5c02125422", "size": 710348},
       {"name": "jackson-annotations-2.18.12.jar", "sha256": "143b94dd8caa3d5eb4417672f7d00472cec33626cbcb0fd35f0616de0dbccabf", "size": 78414},
       {"name": "jackson-core-2.18.12.jar", "sha256": "367afb4be3efa8a1636200b5faefb67d7d0a1b730f64ec55a971229cb673bc23", "size": 588750},
@@ -31,7 +31,7 @@
       {"name": "javafx-graphics-21.0.13-mac-aarch64.jar", "sha256": "0b57b97cf0515f5798d775ca9adb01f160cf6d8ab10e3216a015fa27a0ee3317", "size": 4824423}
     ],
     "mac-x64": [
-      {"name": "Trappatoni.jar", "sha256": "88ff6c424235626f581cf3bad86f6a694b22cfc6524000abb2e5d67b915aa2bb", "size": 1082209},
+      {"name": "Trappatoni.jar", "sha256": "daca56e4a726defd258f72d3e612851ee629dca326f58e55728c38d3a22aa8fa", "size": 1080192},
       {"name": "atlantafx-base-2.0.1.jar", "sha256": "8e292909c6bd6be368690995e94114b7580f31d9554ccd672b805d5c02125422", "size": 710348},
       {"name": "jackson-annotations-2.18.12.jar", "sha256": "143b94dd8caa3d5eb4417672f7d00472cec33626cbcb0fd35f0616de0dbccabf", "size": 78414},
       {"name": "jackson-core-2.18.12.jar", "sha256": "367afb4be3efa8a1636200b5faefb67d7d0a1b730f64ec55a971229cb673bc23", "size": 588750},
@@ -44,7 +44,7 @@
       {"name": "javafx-graphics-21.0.13-mac.jar", "sha256": "7b8949e3867d617c5355737c6000f8b1a424f3470c0b74017bc2bfe659bbb2a9", "size": 4859596}
     ],
     "linux-x64": [
-      {"name": "Trappatoni.jar", "sha256": "88ff6c424235626f581cf3bad86f6a694b22cfc6524000abb2e5d67b915aa2bb", "size": 1082209},
+      {"name": "Trappatoni.jar", "sha256": "daca56e4a726defd258f72d3e612851ee629dca326f58e55728c38d3a22aa8fa", "size": 1080192},
       {"name": "atlantafx-base-2.0.1.jar", "sha256": "8e292909c6bd6be368690995e94114b7580f31d9554ccd672b805d5c02125422", "size": 710348},
       {"name": "jackson-annotations-2.18.12.jar", "sha256": "143b94dd8caa3d5eb4417672f7d00472cec33626cbcb0fd35f0616de0dbccabf", "size": 78414},
       {"name": "jackson-core-2.18.12.jar", "sha256": "367afb4be3efa8a1636200b5faefb67d7d0a1b730f64ec55a971229cb673bc23", "size": 588750},
