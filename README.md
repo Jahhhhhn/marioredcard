@@ -50,6 +50,20 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 
 Die App aktualisiert sich beim Start selbst. Hier steht, was mit welcher Version dazukam – die neueste oben.
 
+### 1.0.14 – 09.12.2026
+- **Challenges:** Trappatoni rechnet die beste Elf auch für Challenges und tritt mit einem Klick bei und stellt auf.
+  Den Kapitän wählst du danach selbst in der App – das kann Trappatoni noch nicht.
+- **Weitere Ligen:** Neben der Bundesliga jetzt auch 2. Bundesliga, La Liga, Frauen-Bundesliga und MLS (etwas
+  ungenauer). Die KI dafür lernt im Hintergrund, damit der Wechsel später ohne Warten geht.
+- **Mehrere Konten:** Zwischen gespeicherten Konten wechseln, ohne dich neu anzumelden.
+- **Transfers:** Gebotsberater mit Gewinnchance, Hinweis wann du verkaufen oder bieten solltest, bessere Verkaufs-
+  und Kaufpläne.
+- **Spielerprofil:** Leistungen aller Saisons, woher die Punkte kommen, Statistiken, Verletzungen und Vertrag – und
+  es öffnet sich jetzt fast sofort.
+- **Einfacher zu bedienen:** kurze Einführung beim ersten Start, verständliche Fehlermeldungen, Platzhalter beim
+  Laden, aufgeräumte Seitenleiste, „Unersetzbar“ statt VOR.
+- **Schnellerer Start.**
+
 ### 1.0.13 – 04.12.2026
 - **Umbenennung abgeschlossen:** Auch intern heißt alles Trappatoni. Deine Daten ziehen beim ersten Start
   automatisch in den neuen Ordner um – Einstellungen und Anmeldung bleiben erhalten.
