@@ -51,6 +51,14 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.16 – 11.12.2026
+- **Neuer Tab „Spieltag“:** alle Spiele des nächsten Spieltags als Karten in Vereinsfarben. Ein Klick zeigt Siegchancen
+  und beide voraussichtlichen Aufstellungen nebeneinander, mit Punkten unter jedem Spieler und der Bank.
+- **Trikots statt Fotos:** Spieler erscheinen als Figur im Trikot ihres Vereins.
+- **„Unersetzbar“ rechnet mit deinen Mitspielern:** Je mehr Manager in der Liga, desto seltener bekommst du den besten
+  freien Spieler – das fließt jetzt ein.
+- **Neues Logo** und aufgeräumte Oberfläche: Die Umschaltung Einfach/Profi ist weg, die App zeigt immer alles.
+
 ### 1.0.15 – 10.12.2026
 - **Nur noch Berater:** MarioRedCard rechnet und empfiehlt. Aufstellen, bieten und Challenges beitreten machst du
   selbst im Spiel. Spielerfotos gibt es nicht mehr.
