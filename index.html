@@ -66,7 +66,7 @@
     /* Hero mit Parallax-Leuchten */
     /* Kopf nur so hoch wie nötig: unten liegt beim Öffnen schon die gekippte App-Vorschau im Bild */
     .hero { position: relative; display: grid; place-items: center; text-align: center;
-      padding: 110px 0 20px; isolation: isolate; }
+      padding: 88px 0 12px; isolation: isolate; }
     /* Leuchten fest hinter der ganzen Seite; wandert mit dem Scrollen langsam nach oben – ganz unten auf der Seite
        hängt es noch am oberen Rand (--bg-shift setzt das Skript: Anteil gescrollt × Weg) */
     .aura { position: fixed; inset: -10% -10%; z-index: -1; pointer-events: none;
@@ -76,12 +76,12 @@
     .aura i:nth-child(2) { width: 38vw; height: 38vw; right: 8%; top: 10%; background: #2a4fd1; opacity: .45; }
     .aura i:nth-child(3) { width: 30vw; height: 30vw; left: 38%; top: 42%; background: #6a2ad1; opacity: .35; }
     .hero-inner { transform: translate3d(0, calc(var(--scroll, 0) * .18px), 0); opacity: var(--hero-fade, 1); }
-    .hero h1 { font-size: clamp(48px, 9.2vw, 112px); line-height: 1.02; letter-spacing: -.04em; }
-    .hero .lead { font-size: clamp(19px, 2.2vw, 24px); color: var(--soft); max-width: 640px; margin: 26px auto 0;
+    .hero h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -.04em; }
+    .hero .lead { font-size: clamp(17px, 1.7vw, 20px); color: var(--soft); max-width: 560px; margin: 18px auto 0;
       line-height: 1.45; letter-spacing: -.005em; }
-    .cta { display: flex; gap: 26px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 36px; }
-    .cta-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
-    .version { display: inline-block; margin-top: 22px; font-size: 13px; color: var(--muted); }
+    .cta { display: flex; gap: 26px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 26px; }
+    .cta-note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+    .version { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--muted); }
 
     /* Bildschirm kippt beim Scrollen nach vorn (sticky Bühne) */
     /* nur so hoch wie der Bildschirm: kein Festhängen, sobald die Vorschau aufgerichtet ist, scrollt sie weiter */
@@ -517,15 +517,15 @@
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
   // Kippwinkel beim Öffnen: kleinster Winkel, bei dem die gekippte Vorschau ganz in den Platz unter dem Kopf passt
   function fitTilt() {
-    const dev = stage.querySelector(".device"), pin = stage.querySelector(".pin");
-    const room = innerHeight - (stage.getBoundingClientRect().top + scrollY) - 12;
-    // beim Öffnen rückt die Vorschau bis knapp unter den Kopf hoch (--lift), statt mittig in der Bühne zu stehen
-    const top = 16, h = dev.offsetHeight * .78, eye = pin.clientHeight / 2, d = 1600;
-    stage.style.setProperty("--lift", Math.max(0, dev.offsetTop - top) + "px");
+    const dev = stage.querySelector(".device");
+    // gemessen im Ausgangszustand (Seite ganz oben): Unterkante der gekippten Vorschau gegen Fensterunterkante
+    const startTop = stage.getBoundingClientRect().top + scrollY, room = innerHeight - 12;
+    stage.style.setProperty("--p", "0");
+    stage.style.setProperty("--lift", Math.max(0, dev.offsetTop - 16) + "px");
     let a = 0;
-    for (; a < 72; a++) { // steiler kippt sie in der Perspektive über; bei sehr niedrigen Fenstern bleibt sie unten angeschnitten
-      const r = a * Math.PI / 180, bottom = eye + (top + h * Math.cos(r) - eye) * d / (d + h * Math.sin(r));
-      if (bottom <= room) break;
+    for (; a < 72; a += 2) { // steiler kippt sie in der Perspektive über; bei sehr niedrigen Fenstern bleibt sie unten angeschnitten
+      stage.style.setProperty("--tilt", a + "deg");
+      if (dev.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + startTop <= room) break;
     }
     stage.style.setProperty("--tilt", a + "deg");
   }
