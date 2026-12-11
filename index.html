@@ -66,11 +66,9 @@
     /* Hero mit Parallax-Leuchten */
     .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center;
       padding: 120px 0 60px; overflow: hidden; isolation: isolate; }
-    /* weicher Übergang ins Schwarz, damit das Leuchten unten nicht hart abreißt */
-    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; z-index: -1; pointer-events: none;
-      background: linear-gradient(rgba(0, 0, 0, 0), #000); }
-    .aura { position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
-      transform: translate3d(0, calc(var(--scroll, 0) * .35px), 0); }
+    /* Leuchten fest hinter der ganzen Seite; wandert beim Scrollen nur leicht mit (höchstens 140 px) */
+    .aura { position: fixed; inset: -10% -10%; z-index: -1; pointer-events: none;
+      transform: translate3d(0, max(-140px, calc(var(--scroll, 0) * -.03px)), 0); }
     .aura i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
     .aura i:nth-child(1) { width: 46vw; height: 46vw; left: 6%; top: 18%; background: #0f8f5c; }
     .aura i:nth-child(2) { width: 38vw; height: 38vw; right: 8%; top: 10%; background: #2a4fd1; opacity: .45; }
@@ -258,6 +256,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
     <a class="brand" href="#"><span class="redcard" aria-hidden="true"></span>MarioRedCard</a>
@@ -274,7 +273,6 @@
 
 <main id="inhalt">
   <header class="hero">
-    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap hero-inner">
       <h1>Die beste Elf.<br><span class="grad">Berechnet.</span></h1>
       <p class="lead">Punkteprognose für jeden Bundesliga-Spieler und die stärkste Elf für dein Budget –
