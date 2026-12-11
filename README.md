@@ -51,6 +51,11 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.17 – 11.12.2026
+- **Spieltag auf einen Blick:** Alle Spiele passen ohne Scrollen auf eine Seite, die Wappen füllen ihre Kartenhälfte.
+- **Mehr Platz im Spieltag-Tab:** Die linke Leiste ist dort eingeklappt. Fährst du mit der Maus an den linken Rand,
+  gleitet die Liga-Auswahl herein.
+
 ### 1.0.16 – 11.12.2026
 - **Neuer Tab „Spieltag“:** alle Spiele des nächsten Spieltags als Karten in Vereinsfarben. Ein Klick zeigt Siegchancen
   und beide voraussichtlichen Aufstellungen nebeneinander, mit Punkten unter jedem Spieler und der Bank.
