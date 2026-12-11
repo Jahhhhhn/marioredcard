@@ -66,19 +66,11 @@
     /* Hero mit Parallax-Leuchten */
     .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center;
       padding: 120px 0 60px; overflow: hidden; isolation: isolate; }
-    /* Leuchten fest hinter der ganzen Seite: schwebt langsam und wandert beim Scrollen etwas mit (höchstens 260 px) */
-    .aura { position: fixed; inset: -15% -12%; z-index: -1; pointer-events: none;
-      transform: translate3d(0, max(-260px, calc(var(--scroll, 0) * -.06px)), 0); }
-    .aura i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
-      animation: drift 26s ease-in-out infinite alternate; }
-    .aura i:nth-child(2) { animation-duration: 31s; animation-delay: -9s; animation-direction: alternate-reverse; }
-    .aura i:nth-child(3) { animation-duration: 37s; animation-delay: -17s; }
-    @keyframes drift {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      35%  { transform: translate3d(6vw, -4vh, 0) scale(1.08); }
-      70%  { transform: translate3d(-4vw, 5vh, 0) scale(.94); }
-      100% { transform: translate3d(3vw, 2vh, 0) scale(1.04); }
-    }
+    /* Leuchten fest hinter der ganzen Seite; wandert mit dem Scrollen langsam nach oben – ganz unten auf der Seite
+       hängt es noch am oberen Rand (--bg-shift setzt das Skript: Anteil gescrollt × Weg) */
+    .aura { position: fixed; inset: -10% -10%; z-index: -1; pointer-events: none;
+      transform: translate3d(0, calc(var(--bg-shift, 0) * -1px), 0); }
+    .aura i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
     .aura i:nth-child(1) { width: 46vw; height: 46vw; left: 6%; top: 18%; background: #0f8f5c; }
     .aura i:nth-child(2) { width: 38vw; height: 38vw; right: 8%; top: 10%; background: #2a4fd1; opacity: .45; }
     .aura i:nth-child(3) { width: 30vw; height: 30vw; left: 38%; top: 42%; background: #6a2ad1; opacity: .35; }
@@ -503,6 +495,7 @@
 
   // Parallax + Scroll-Fortschritt (ein Durchlauf je Bild)
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const BG_TRAVEL = .62; // Weg des Hintergrunds bis zum Seitenende, in Bildschirmhöhen
   const root = document.documentElement, stage = document.getElementById("stage"), fin = document.getElementById("final");
   const clamp = v => Math.max(0, Math.min(1, v));
   let ticking = false;
@@ -510,6 +503,8 @@
     ticking = false;
     const y = scrollY, vh = innerHeight;
     root.style.setProperty("--scroll", y.toFixed(1));
+    const rest = document.documentElement.scrollHeight - vh;
+    root.style.setProperty("--bg-shift", (clamp(rest > 0 ? y / rest : 0) * vh * BG_TRAVEL).toFixed(1));
     root.style.setProperty("--hero-fade", clamp(1 - y / (vh * .7)).toFixed(3));
     const s = stage.getBoundingClientRect();
     // kippt beim Hereinkommen, wird flach, während die Bühne festhängt
