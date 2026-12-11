@@ -46,7 +46,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, .08); }
     nav .wrap { height: 100%; display: flex; align-items: center; gap: 28px; font-size: 13px; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
-    .redcard { width: 12px; height: 16px; border-radius: 2.5px; background: var(--orange); transform: rotate(-8deg); }
+    .redcard { width: 26px; height: 26px; }
     nav ul { display: flex; gap: 26px; list-style: none; margin: 0 0 0 auto; padding: 0; color: var(--soft); }
     nav ul a { transition: color .2s; }
     .contact { display: flex; align-items: center; gap: 8px; color: var(--soft); white-space: nowrap; }
@@ -239,15 +239,6 @@
       .stage .pin { position: static; height: auto; padding: 30px 0 70px; overflow: visible; }
       .stage-caption { position: static; margin-top: 18px; opacity: 1; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .reveal, .js .section-head.reveal { opacity: 1; transform: none; filter: none; }
-      .statement .w { opacity: 1; }
-      .stage { height: auto; }
-      .stage .pin { position: static; height: auto; padding: 40px 0 80px; }
-      .stage-caption { position: static; margin-top: 18px; opacity: 1; }
-      .device, .aura, .hero-inner { transform: none !important; }
-    }
   </style>
 </head>
 <body>
@@ -257,7 +248,7 @@
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
-    <a class="brand" href="#"><span class="redcard" aria-hidden="true"></span>MarioRedCard</a>
+    <a class="brand" href="#"><img class="redcard" src="icon.png" alt="" width="26" height="26">MarioRedCard</a>
     <div class="contact"><span class="contact-hint">Vorschläge?</span>
       <a href="mailto:marioredcard@gmail.com?subject=MarioRedCard%20%E2%80%93%20Vorschlag"><span class="contact-mail">marioredcard@gmail.com</span><span class="contact-short">Kontakt</span></a></div>
     <ul>
@@ -491,7 +482,7 @@
   const MIN_SCALE = .55; // Größe ganz am Bildschirmrand; volle Größe im mittleren Drittel
 
   // Parallax + Scroll-Fortschritt (ein Durchlauf je Bild)
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Effekte laufen bei allen, auch mit „weniger Bewegung“ im System (Nutzerwunsch 11.12.)
   const BG_TRAVEL = .62; // Weg des Hintergrunds bis zum Seitenende, in Bildschirmhöhen
   const root = document.documentElement, stage = document.getElementById("stage"), fin = document.getElementById("final");
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -519,13 +510,9 @@
     const lit = clamp((vh * .82 - r.top) / (r.height + vh * .35)) * words.length;
     words.forEach((w, i) => w.classList.toggle("on", i < lit));
   }
-  if (reduce) {
-    words.forEach(w => w.classList.add("on"));
-  } else {
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
-    addEventListener("resize", frame);
-    frame();
-  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
+  addEventListener("resize", frame);
+  frame();
 </script>
 </body>
 </html>
