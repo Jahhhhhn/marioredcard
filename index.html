@@ -64,8 +64,9 @@
     .textlink:hover { text-decoration: underline; text-underline-offset: 4px; }
 
     /* Hero mit Parallax-Leuchten */
-    .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center;
-      padding: 120px 0 60px; overflow: hidden; isolation: isolate; }
+    /* Kopf nur so hoch wie nötig: unten liegt beim Öffnen schon die gekippte App-Vorschau im Bild */
+    .hero { position: relative; display: grid; place-items: center; text-align: center;
+      padding: 110px 0 20px; isolation: isolate; }
     /* Leuchten fest hinter der ganzen Seite; wandert mit dem Scrollen langsam nach oben – ganz unten auf der Seite
        hängt es noch am oberen Rand (--bg-shift setzt das Skript: Anteil gescrollt × Weg) */
     .aura { position: fixed; inset: -10% -10%; z-index: -1; pointer-events: none;
@@ -81,14 +82,9 @@
     .cta { display: flex; gap: 26px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 36px; }
     .cta-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
     .version { display: inline-block; margin-top: 22px; font-size: 13px; color: var(--muted); }
-    .scrollcue { position: absolute; bottom: 28px; left: 50%; width: 22px; height: 36px; margin-left: -11px;
-      border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 12px; opacity: var(--hero-fade, 1); }
-    .scrollcue::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px;
-      background: #fff; border-radius: 2px; animation: cue 1.8s var(--ease) infinite; }
-    @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
     /* Bildschirm kippt beim Scrollen nach vorn (sticky Bühne) */
-    .stage { position: relative; height: 190vh; }
+    .stage { position: relative; height: 160vh; margin-top: -30vh; }
     .stage .pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; perspective: 1600px; overflow: hidden; }
     .device { width: min(1040px, 92vw); border-radius: 18px; overflow: hidden; background: #0b0b0c;
       border: 1px solid rgba(255, 255, 255, .1);
@@ -100,9 +96,6 @@
     .device img { width: 100%; height: auto; }
     .stage-caption { position: absolute; bottom: 7vh; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 14px;
       opacity: var(--p, 1); }
-    .stage-title { position: absolute; top: 12vh; left: 0; right: 0; text-align: center; padding: 0 22px;
-      font-size: clamp(30px, 4.6vw, 56px); letter-spacing: -.035em; line-height: 1.08;
-      opacity: calc(1 - var(--p, 1) * 1.6); transform: translateY(calc(var(--p, 1) * -40px)); }
 
 
     /* Satz, der beim Scrollen Wort für Wort aufleuchtet */
@@ -241,7 +234,6 @@
       .privacy .points { grid-template-columns: 1fr; }
       .stage { height: auto; }
       .stage .pin { position: static; height: auto; padding: 30px 0 70px; overflow: visible; }
-      .stage-title { position: static; margin-bottom: 32px; opacity: 1; transform: none; }
       .stage-caption { position: static; margin-top: 18px; opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -250,7 +242,6 @@
       .statement .w { opacity: 1; }
       .stage { height: auto; }
       .stage .pin { position: static; height: auto; padding: 40px 0 80px; }
-      .stage-title { position: static; opacity: 1; transform: none; margin-bottom: 40px; }
       .stage-caption { position: static; margin-top: 18px; opacity: 1; }
       .device, .aura, .hero-inner { transform: none !important; }
     }
@@ -291,12 +282,10 @@
       <p class="cta-note">Kostenlos · Java ist schon dabei · Updates kommen automatisch</p>
       <span class="version" id="version">Für Windows und Mac</span>
     </div>
-    <span class="scrollcue" aria-hidden="true"></span>
   </header>
 
   <div class="stage" id="stage">
     <div class="pin">
-      <h2 class="stage-title">Eine Elf. <span class="grad">Zehn Formationen.</span><br>Sekunden.</h2>
       <figure class="device" style="margin:0">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="screenshot.png" width="1440" height="900"
@@ -519,8 +508,8 @@
     root.style.setProperty("--bg-shift", (clamp(rest > 0 ? y / rest : 0) * vh * BG_TRAVEL).toFixed(1));
     root.style.setProperty("--hero-fade", clamp(1 - y / (vh * .7)).toFixed(3));
     const s = stage.getBoundingClientRect();
-    // kippt beim Hereinkommen, wird flach, während die Bühne festhängt
-    stage.style.setProperty("--p", clamp((vh * .7 - s.top) / Math.max(vh * .6, vh * .7 + (s.height - vh) * .7)).toFixed(3));
+    // liegt beim Öffnen gekippt unten im Bild und ist aufgerichtet, wenn die Bühne oben ankommt
+    stage.style.setProperty("--p", clamp((vh - s.top) / (vh * .85)).toFixed(3));
     const f = fin.getBoundingClientRect();
     fin.style.setProperty("--p", clamp((vh - f.top) / vh).toFixed(3));
     const r = st.getBoundingClientRect();
