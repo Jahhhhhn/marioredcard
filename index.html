@@ -85,15 +85,18 @@
 
     /* Bildschirm kippt beim Scrollen nach vorn (sticky Bühne) */
     /* nur so hoch wie der Bildschirm: kein Festhängen, sobald die Vorschau aufgerichtet ist, scrollt sie weiter */
-    .stage { position: relative; height: 100vh; margin-top: -30vh; }
+    .stage { position: relative; height: 100vh; }
     .stage .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 14px; perspective: 1600px; overflow-x: clip; }
     /* Breite so, dass Bild (16:10) + Leiste + Unterschrift in den Bildschirm passen */
     .device { width: min(1040px, 92vw, (100vh - 100px) * 1.6); border-radius: 18px; overflow: hidden; background: #0b0b0c;
       border: 1px solid rgba(255, 255, 255, .1);
       box-shadow: 0 50px 120px rgba(0, 0, 0, .8), 0 10px 30px rgba(0, 0, 0, .6);
-      transform: rotateX(calc((1 - var(--p, 1)) * 16deg)) scale(calc(.78 + var(--p, 1) * .22)) translateY(calc((1 - var(--p, 1)) * 60px));
-      transform-origin: 50% 100%; will-change: transform; }
+      /* Oberkante bleibt stehen, die Unterkante kippt nach hinten weg; --tilt rechnet das Skript so, dass die ganze
+         Vorschau beim Öffnen unter den Kopf passt */
+      transform: translateY(calc((1 - var(--p, 1)) * var(--lift, 0px) * -1)) rotateX(calc((1 - var(--p, 1)) * var(--tilt, 30deg)))
+        scale(calc(.78 + var(--p, 1) * .22));
+      transform-origin: 50% 0; will-change: transform; }
     .device .bar { height: 26px; display: flex; gap: 7px; align-items: center; padding: 0 12px; background: #161618; }
     .device .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3e; }
     .device img { width: 100%; height: auto; }
@@ -502,8 +505,9 @@
     root.style.setProperty("--bg-shift", (clamp(rest > 0 ? y / rest : 0) * vh * BG_TRAVEL).toFixed(1));
     root.style.setProperty("--hero-fade", clamp(1 - y / (vh * .7)).toFixed(3));
     const s = stage.getBoundingClientRect();
-    // liegt beim Öffnen gekippt unten im Bild und ist genau dann aufgerichtet, wenn die Bühne oben ankommt
-    stage.style.setProperty("--p", clamp((vh - s.top) / vh).toFixed(3));
+    // liegt beim Öffnen gekippt unter dem Kopf und ist genau dann aufgerichtet, wenn die Bühne oben ankommt
+    const start = s.top + y;
+    stage.style.setProperty("--p", clamp(start > 0 ? y / start : 1).toFixed(3));
     const f = fin.getBoundingClientRect();
     fin.style.setProperty("--p", clamp((vh - f.top) / vh).toFixed(3));
     const r = st.getBoundingClientRect();
@@ -511,7 +515,22 @@
     words.forEach((w, i) => w.classList.toggle("on", i < lit));
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, {passive: true});
-  addEventListener("resize", frame);
+  // Kippwinkel beim Öffnen: kleinster Winkel, bei dem die gekippte Vorschau ganz in den Platz unter dem Kopf passt
+  function fitTilt() {
+    const dev = stage.querySelector(".device"), pin = stage.querySelector(".pin");
+    const room = innerHeight - (stage.getBoundingClientRect().top + scrollY) - 12;
+    // beim Öffnen rückt die Vorschau bis knapp unter den Kopf hoch (--lift), statt mittig in der Bühne zu stehen
+    const top = 16, h = dev.offsetHeight * .78, eye = pin.clientHeight / 2, d = 1600;
+    stage.style.setProperty("--lift", Math.max(0, dev.offsetTop - top) + "px");
+    let a = 0;
+    for (; a < 72; a++) { // steiler kippt sie in der Perspektive über; bei sehr niedrigen Fenstern bleibt sie unten angeschnitten
+      const r = a * Math.PI / 180, bottom = eye + (top + h * Math.cos(r) - eye) * d / (d + h * Math.sin(r));
+      if (bottom <= room) break;
+    }
+    stage.style.setProperty("--tilt", a + "deg");
+  }
+  addEventListener("resize", () => { fitTilt(); frame(); });
+  fitTilt();
   frame();
 </script>
 </body>
