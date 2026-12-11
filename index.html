@@ -211,6 +211,9 @@
     .js .reveal { opacity: 0; transform: translateY(46px); transition: opacity 1s var(--ease), transform 1.1s var(--ease);
       transition-delay: calc(var(--d, 0) * 1ms); }
     .js .reveal.in { opacity: 1; transform: none; }
+    /* Größe nach Abstand zur Bildschirmmitte (--s setzt das Skript); eigene Eigenschaft, damit sie sich nicht mit
+       dem Einblenden über transform beißt */
+    .js .reveal { scale: var(--s, 1); }
     .js .section-head.reveal { transform: scale(.96); filter: blur(14px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease); }
     .js .section-head.reveal.in { transform: none; filter: none; }
 
@@ -492,6 +495,8 @@
   const st = document.getElementById("statement");
   st.innerHTML = st.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + "</span>").join(" ");
   const words = st.querySelectorAll(".w");
+  const blocks = document.querySelectorAll(".reveal");
+  const MIN_SCALE = .55; // Größe ganz am Bildschirmrand; volle Größe im mittleren Drittel
 
   // Parallax + Scroll-Fortschritt (ein Durchlauf je Bild)
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -503,6 +508,13 @@
     ticking = false;
     const y = scrollY, vh = innerHeight;
     root.style.setProperty("--scroll", y.toFixed(1));
+    blocks.forEach(b => {
+      const r = b.getBoundingClientRect();
+      // 0 = Mitte des Blocks in der Bildschirmmitte, 1 = Block gerade ganz aus dem Bild
+      const d = clamp(Math.abs(r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2));
+      const t = clamp((d - .2) / .8), ease = t * t * (3 - 2 * t);
+      b.style.setProperty("--s", (1 - (1 - MIN_SCALE) * ease).toFixed(3));
+    });
     const rest = document.documentElement.scrollHeight - vh;
     root.style.setProperty("--bg-shift", (clamp(rest > 0 ? y / rest : 0) * vh * BG_TRAVEL).toFixed(1));
     root.style.setProperty("--hero-fade", clamp(1 - y / (vh * .7)).toFixed(3));
