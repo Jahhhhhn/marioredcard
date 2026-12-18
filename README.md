@@ -51,6 +51,9 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.19 – 18.12.2026
+- **MLS-Challenge:** Die MLS-Cup-Playoffs-Challenge (neue Elf je Spieltag) erscheint jetzt in der Liga-Auswahl und wird wie die anderen Challenges berechnet – mit Kapitän und höchstens 3 Spielern je Verein.
+
 ### 1.0.18 – 18.12.2026
 - **Neue Trikots:** Die Spielerfiguren tragen detailliertere Vereinstrikots mit Mustern, Ärmeln und Falten; Torwärte haben eigene Trikots mit Handschuhen.
 - **Spieltag-Tab:** Jede Kartenhälfte füllt sich in der Vereinsfarbe – je weniger gute Prognosen ein Verein hat, desto niedriger der Füllstand und desto tiefer sitzt das Wappen.
