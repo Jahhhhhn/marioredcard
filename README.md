@@ -51,6 +51,10 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.18 – 18.12.2026
+- **Neue Trikots:** Die Spielerfiguren tragen detailliertere Vereinstrikots mit Mustern, Ärmeln und Falten; Torwärte haben eigene Trikots mit Handschuhen.
+- **Spieltag-Tab:** Jede Kartenhälfte füllt sich in der Vereinsfarbe – je weniger gute Prognosen ein Verein hat, desto niedriger der Füllstand und desto tiefer sitzt das Wappen.
+
 ### 1.0.17 – 11.12.2026
 - **Spieltag auf einen Blick:** Alle Spiele passen ohne Scrollen auf eine Seite, die Wappen füllen ihre Kartenhälfte.
 - **Mehr Platz im Spieltag-Tab:** Die linke Leiste ist dort eingeklappt. Fährst du mit der Maus an den linken Rand,
