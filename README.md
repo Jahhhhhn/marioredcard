@@ -51,6 +51,17 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.21 – 19.12.2026
+- **Neue Prognosezahl:** Die Zahl auf Karten, Bank und Tabellen berücksichtigt jetzt gleichzeitig Startchance, Einwechslung und Ausfallrisiko und liegt bewusst etwas unter dem Durchschnitt. Sie trifft in Tests häufiger auf ±40 Punkte (69 % statt 65 %). Die Elf-Summe und die Elfwahl bleiben beim Durchschnitt.
+- **Neuer Tab „Tabelle“:** Alle Manager einer Liga als Linien im Diagramm – Punkte je Spieltag, Schnitt, Gesamtpunkte, Teamwert und Platz. Namen erscheinen sofort beim Darüberfahren, ein Klick auf die Legende blendet Manager aus. Auch für die Arena (ohne Teamwert).
+- **Aktualisieren-Knopf** oben rechts neben dem Prognose-Stand lädt die Daten neu.
+- **Arena:** Beim ersten Öffnen ist sofort die ausgewogene Elf aufgestellt – der leere Startbildschirm entfällt. Der Filter sitzt jetzt als Trichter oben rechts auf dem Spielfeld.
+- **Spieltag-Tab:** Gezeigt werden nur die Spiele des aktuellen bzw. unter der Woche des kommenden Spieltags, nicht mehr das nächste Spiel jedes Vereins.
+- **Voraussichtliche Startelf:** Formationen wie 4-2-3-1, 4-1-4-1 und 4-3-2-1 werden jetzt erkannt und angezeigt.
+- **Spielerprofil:** Die Karte „Prognose nächster Spieltag“ ist neu geordnet – Torhüter sehen keinen Scorer-Wert mehr, dafür steht bei jedem Spieler, wo er seine Punkte holt.
+- **Leistungsleiste:** Kleine Symbole in den Balken zeigen Tore, Vorlagen, gehaltene Elfmeter und „zu null“ (Torhüter), einzeln übereinander.
+- **Trikot-Figur:** Das Vereinswappen sitzt jetzt anstelle des Kopfes und ist so groß wie möglich.
+
 ### 1.0.20 – 18.12.2026
 - **Filter in Arena und Challenges:** Über den neuen Knopf „Filter“ unten rechts auf dem Feld legst du fest, welche Vereine (per Haken) und welche einzelnen Spieler (per Suche) bei der Berechnung ignoriert werden. Die Auswahl wird je Liga bzw. Challenge gespeichert.
 
