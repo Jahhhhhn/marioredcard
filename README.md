@@ -51,6 +51,9 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.20 – 18.12.2026
+- **Filter in Arena und Challenges:** Über den neuen Knopf „Filter“ unten rechts auf dem Feld legst du fest, welche Vereine (per Haken) und welche einzelnen Spieler (per Suche) bei der Berechnung ignoriert werden. Die Auswahl wird je Liga bzw. Challenge gespeichert.
+
 ### 1.0.19 – 18.12.2026
 - **MLS-Challenge:** Die MLS-Cup-Playoffs-Challenge (neue Elf je Spieltag) erscheint jetzt in der Liga-Auswahl und wird wie die anderen Challenges berechnet – mit Kapitän und höchstens 3 Spielern je Verein.
 
