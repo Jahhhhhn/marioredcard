@@ -51,6 +51,9 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.23 – 28.12.2026
+- **Marktwert-Kurve mit Prognose:** Im Spielerprofil läuft die Kurve jetzt gestrichelt 7 Tage weiter, dazu ein Band, in dem der Marktwert voraussichtlich zu etwa 80 % liegt. Je weiter weg, desto breiter das Band.
+
 ### 1.0.22 – 28.12.2026
 - **Neue Prognose (neuronales Netz):** Die Zahl für das nächste Spiel ist jetzt die mit der höchsten Chance, höchstens 30 Punkte daneben zu liegen. Profil und Tooltip zeigen diese „Chance auf ±30 Pkt“. In Tests liegt sie bei allen Kaderspielern deutlich öfter richtig als vorher (66 % statt 60 %). Die Elf-Summe und die Elfwahl bleiben praktisch gleich.
 - **Bessere Startchance:** Die Kickbase-Startelfprognose zählt mit, je Verein stehen genau ein Torwart und zehn Feldspieler. Gesperrte Spieler (Rot, Gelb-Rot, fünfte Gelbe) haben 0 % und Rückkehrer werden realistischer bewertet.
