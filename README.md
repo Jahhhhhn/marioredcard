@@ -51,6 +51,9 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.24 – 28.12.2026
+- **Marktwert-Kurve 14 Tage:** Die Prognose im Spielerprofil reicht jetzt zwei Wochen statt einer. Für Tag 8 bis 14 gibt es ein eigenes Modell, das bei Tag 14 deutlich genauer ist als das bloße Weiterführen der ersten Woche. Das Band zeigt weiter, wo der Wert zu etwa 80 % liegt.
+
 ### 1.0.23 – 28.12.2026
 - **Marktwert-Kurve mit Prognose:** Im Spielerprofil läuft die Kurve jetzt gestrichelt 7 Tage weiter, dazu ein Band, in dem der Marktwert voraussichtlich zu etwa 80 % liegt. Je weiter weg, desto breiter das Band.
 
