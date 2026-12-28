@@ -51,6 +51,17 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.22 – 28.12.2026
+- **Neue Prognose (neuronales Netz):** Die Zahl für das nächste Spiel ist jetzt die mit der höchsten Chance, höchstens 30 Punkte daneben zu liegen. Profil und Tooltip zeigen diese „Chance auf ±30 Pkt“. In Tests liegt sie bei allen Kaderspielern deutlich öfter richtig als vorher (66 % statt 60 %). Die Elf-Summe und die Elfwahl bleiben praktisch gleich.
+- **Bessere Startchance:** Die Kickbase-Startelfprognose zählt mit, je Verein stehen genau ein Torwart und zehn Feldspieler. Gesperrte Spieler (Rot, Gelb-Rot, fünfte Gelbe) haben 0 % und Rückkehrer werden realistischer bewertet.
+- **Mehr Daten für die KI:** Sie lernt zusätzlich aus der Punkte-Aufschlüsselung früherer Spiele und aus Spielwerten je Spiel (erwartete Tore, Schüsse, Chancen, Zweikämpfe, Form des Vereins). Der mittlere Fehler sinkt dadurch um etwa 0,2 bis 0,4 Punkte.
+- **Klassisch: Transferplan** über mehrere Spieltage und **Classic Rating** (1–100) im Spieler-Tab. **maxWert** zeigt, welchen Marktwert ein Spieler nach Leistung hätte (Spalte standardmäßig aus).
+- **Chance auf die angezeigten Punkte** steht im Tooltip und im Profil. Die Risiko-Stufen richten sich danach.
+- **Spieler-Tab:** Filter nach Preis und Verein.
+- **Torabhängige Spieler:** Das Profil zeigt beide Fälle, ohne und mit Tor.
+- **Spieltag-Tab:** Alternativen auf Startelfplätzen erscheinen auch auf der Bank.
+- **Schneller Start:** Spielhistorien, Aufschlüsselungen und Marktwerte kann die App aus einem gemeinsamen Datenarchiv holen, wenn dort ein Zugang hinterlegt ist. Sonst läuft alles wie bisher.
+
 ### 1.0.21 – 19.12.2026
 - **Neue Prognosezahl:** Die Zahl auf Karten, Bank und Tabellen berücksichtigt jetzt gleichzeitig Startchance, Einwechslung und Ausfallrisiko und liegt bewusst etwas unter dem Durchschnitt. Sie trifft in Tests häufiger auf ±40 Punkte (69 % statt 65 %). Die Elf-Summe und die Elfwahl bleiben beim Durchschnitt.
 - **Neuer Tab „Tabelle“:** Alle Manager einer Liga als Linien im Diagramm – Punkte je Spieltag, Schnitt, Gesamtpunkte, Teamwert und Platz. Namen erscheinen sofort beim Darüberfahren, ein Klick auf die Legende blendet Manager aus. Auch für die Arena (ohne Teamwert).
