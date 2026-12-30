@@ -51,6 +51,10 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.26 – 30.12.2026
+- **Gebotsaufschlag in Euro:** Die App lernt jetzt, wie viele Euro über Marktwert in deiner Liga bezahlt werden, statt mit Prozenten zu rechnen.
+- **Gebotsberater gedeckelt:** Er rät höchstens zum Marktwert plus dem in deiner Liga üblichen Aufschlag, außer das Mindestgebot liegt höher.
+
 ### 1.0.25 – 30.12.2026
 - **Warten statt sofort kaufen:** Die Beratung rät nur noch zum Kauf, wenn bis zum Aufstellungsschluss nichts Besseres zu erwarten ist. Weit vor dem Schluss heißt es deshalb meistens „warten“; in den letzten 48 Stunden entfällt das.
 - **Rat zu deinen Geboten:** zurückziehen, senken, erhöhen oder so lassen – im Profil und unter „Diese Woche“. Ändern musst du das Gebot in der Kickbase-App.
