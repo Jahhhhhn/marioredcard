@@ -51,6 +51,12 @@ Die Warnungen erscheinen, weil die App nicht kostenpflichtig bei Microsoft bzw. 
 Die App aktualisiert sich beim Start selbst. Große Updates lädt sie im Hintergrund – dann ist die neue Version ab dem
 nächsten Start da.
 
+### 1.0.25 – 30.12.2026
+- **Warten statt sofort kaufen:** Die Beratung rät nur noch zum Kauf, wenn bis zum Aufstellungsschluss nichts Besseres zu erwarten ist. Weit vor dem Schluss heißt es deshalb meistens „warten“; in den letzten 48 Stunden entfällt das.
+- **Rat zu deinen Geboten:** zurückziehen, senken, erhöhen oder so lassen – im Profil und unter „Diese Woche“. Ändern musst du das Gebot in der Kickbase-App.
+- **maxWert im Profil:** was ein Spieler nach seiner Leistung wert ist.
+- **Ranglisten im Spieler-Tab:** Aktuell, Langfristig, Schnäppchen und Marktwert steigt.
+
 ### 1.0.24 – 28.12.2026
 - **Marktwert-Kurve 14 Tage:** Die Prognose im Spielerprofil reicht jetzt zwei Wochen statt einer. Für Tag 8 bis 14 gibt es ein eigenes Modell, das bei Tag 14 deutlich genauer ist als das bloße Weiterführen der ersten Woche. Das Band zeigt weiter, wo der Wert zu etwa 80 % liegt.
 
